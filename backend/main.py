@@ -62,11 +62,13 @@ async def chat(request: Request):
                         try:
                             # 解析 Ollama 的 JSON 响应
                             json_obj = json.loads(line.decode('utf-8'))
+                            #print(f"Received chunk: {json_obj}")  # 调试输出
                             # 提取由于 response 字段里的文本
                             if "response" in json_obj:
                                 chunk = json_obj["response"]
                                 # 🟢 新增：在终端打印当前生成的字，end="" 不换行，flush=True 强制刷新缓冲区
                                 print(chunk, end="", flush=True)
+                                # print("-------------------")  # 换行，表示一次完整回答结束
                                 yield chunk
                         except json.JSONDecodeError:
                             pass

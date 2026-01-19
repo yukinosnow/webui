@@ -41,11 +41,14 @@ function App() {
           
           // 1. 先更新本地变量 (这个变量不会受 React 渲染影响)
           fullResponse += chunk
+          //console.log("Received chunk:", chunk);
+          //console.log("Full response so far:", fullResponse);
           
           // 2. 暴力覆盖：告诉 React "最后一条消息的内容就是 fullResponse"
           // 这样由于 React StrictMode 导致的重复执行也不会造成重复文字了
           setMessages(prev => {
             const newMsgs = [...prev]
+            //console.log("Updating message list with full response:", newMsgs);
             // 修改最后一条消息
             newMsgs[newMsgs.length - 1] = { 
                 ...newMsgs[newMsgs.length - 1], 
